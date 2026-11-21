@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mở quán — Mockup giao diện hiện đại</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --forest:#04342c; --forest-2:#085041; --forest-3:#0f6e56; --mint:#e1f5ee;
+    --coral:#ff5a36; --coral-soft:#faece7; --ink:#14181a; --ink-soft:#5b6461;
+    --line:#e7e9e5; --canvas:#f4f3ef; --paper:#fff; --lime:#c6f16b; --danger:#c2410c;
+    --display:"Bricolage Grotesque",system-ui,sans-serif;
+    --sans:"Be Vietnam Pro",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--ink);background:var(--canvas);-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:var(--display);letter-spacing:-.025em}
+  a{color:inherit}
+  .ico{width:18px;height:18px;flex:none}
+
+  .shell{min-height:100dvh;display:grid;grid-template-columns:minmax(420px,1fr) 1.15fr}
+
+  /* ===== Panel trái ===== */
+  .aside{position:sticky;top:0;height:100dvh;background:var(--forest);color:#fff;padding:36px 48px;display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
+  .aside::before{content:"";position:absolute;width:560px;height:560px;right:-220px;top:-200px;background:radial-gradient(closest-side,rgba(198,241,107,.32),transparent);z-index:-1}
+  .aside::after{content:"";position:absolute;width:560px;height:560px;left:-240px;bottom:-260px;background:radial-gradient(closest-side,rgba(255,90,54,.32),transparent);z-index:-1}
+  .logo{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:20px;text-decoration:none}
+  .logo i{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--coral),#ff9a5c);color:#fff}
+  .logo em{font-style:normal;color:var(--coral)}
+  .aside .logo em{color:#ff9a7a}
+  .aside h2{font-size:clamp(34px,3.4vw,46px);line-height:1.04;font-weight:800;margin:56px 0 14px}
+  .aside h2 span{color:var(--lime)}
+  .aside p.sub{color:rgba(255,255,255,.7);line-height:1.6;max-width:400px}
+
+  /* Preview bảng QR để bàn — cập nhật theo tên quán */
+  .tent-wrap{flex:1;display:grid;place-items:center;padding:28px 0}
+  .tent{width:250px;background:var(--paper);color:var(--ink);border-radius:26px;padding:22px 22px 18px;text-align:center;box-shadow:0 40px 80px -30px rgba(0,0,0,.55);transform:rotate(-3deg);position:relative}
+  .tent::after{content:"";position:absolute;left:16px;right:16px;bottom:-12px;height:12px;border-radius:0 0 18px 18px;background:#d9dcd6;z-index:-1}
+  .tent small{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+  .tent h4{font-family:var(--display);font-size:22px;font-weight:800;margin:4px 0 14px;min-height:28px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:color .2s}
+  .tent h4.empty{color:#b8bdb7}
+  .qrbox{width:150px;height:150px;margin:0 auto;padding:12px;border-radius:18px;background:var(--canvas)}
+  .qr-grid{display:grid;grid-template-columns:repeat(9,1fr);gap:2px;height:100%}
+  .qr-grid i{border-radius:2px}
+  .qr-grid i.on{background:var(--ink)}
+  .tent .table{margin-top:14px;display:inline-flex;align-items:center;gap:6px;background:var(--forest);color:#fff;font-weight:700;font-size:13px;padding:7px 14px;border-radius:999px}
+  .tent .hint{display:block;margin-top:10px;font-size:12px;color:var(--ink-soft)}
+  .badge{position:absolute;background:var(--paper);color:var(--ink);border-radius:16px;padding:10px 12px;display:flex;gap:9px;align-items:center;font-size:12px;text-align:left;box-shadow:0 18px 40px -16px rgba(0,0,0,.45);animation:bob 5s ease-in-out infinite;rotate:3deg}
+  .badge b{display:block;font-size:13px}
+  .badge .bi{width:32px;height:32px;border-radius:10px;display:grid;place-items:center}
+  .b1{right:-120px;top:-24px}
+  .b2{left:-120px;bottom:40px;animation-delay:-2.5s;rotate:-2deg}
+  @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -8px}}
+
+  .steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .steps li{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:14px}
+  .steps .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:rgba(255,255,255,.12);margin-bottom:10px}
+  .steps li.cur{background:var(--lime);color:var(--forest);border-color:var(--lime)}
+  .steps li.cur .n{background:var(--forest);color:var(--lime)}
+  .steps b{display:block;font-size:13px}
+  .steps span{font-size:12px;opacity:.7}
+
+  /* ===== Form phải ===== */
+  .main{display:flex;flex-direction:column;padding:28px 48px 40px}
+  .top{display:flex;justify-content:flex-end;align-items:center;gap:12px;font-size:14px;color:var(--ink-soft)}
+  .top .mlogo{display:none;margin-right:auto;color:var(--ink)}
+  .top a.login{font-weight:600;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--paper);padding:9px 16px;border-radius:999px}
+  .formwrap{width:100%;max-width:540px;margin:auto;padding:40px 0}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--coral);text-transform:uppercase;letter-spacing:.12em}
+  .formwrap h1{font-size:clamp(30px,3.2vw,42px);font-weight:800;line-height:1.05;margin:12px 0 10px}
+  .formwrap p.lead{color:var(--ink-soft);line-height:1.6;margin-bottom:32px}
+
+  .group{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:24px;margin-bottom:16px}
+  .gh{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+  .gh .gi{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none}
+  .gh h3{font-family:var(--sans);font-size:16px;font-weight:700;letter-spacing:0}
+  .gh span{font-size:13px;color:var(--ink-soft)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+  .grid2 .f{margin-bottom:0}
+  .f{display:flex;flex-direction:column;gap:7px;margin-bottom:16px}
+  .group > .f:last-child{margin-bottom:0}
+  .f label{font-size:14px;font-weight:600;display:flex;justify-content:space-between;gap:8px}
+  .f label .opt{font-weight:500;color:var(--ink-soft);font-size:12px}
+  .inp{position:relative}
+  .inp > .ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#9aa19d;transition:color .15s;pointer-events:none}
+  .inp input{width:100%;height:50px;border-radius:14px;border:1px solid var(--line);background:var(--canvas);padding:0 14px 0 42px;font:inherit;font-size:15px;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s,background .15s}
+  .inp input[type=password],.inp input#password{padding-right:50px}
+  .inp input::placeholder{color:#a3a9a5}
+  .inp input:hover{border-color:#d3d7d1}
+  .inp input:focus{background:var(--paper);border-color:var(--forest-3);box-shadow:0 0 0 4px rgba(15,110,86,.12)}
+  .inp:focus-within > .ico{color:var(--forest-3)}
+  .f.err input{border-color:var(--danger);background:#fff7f3}
+  .f.err .msg{color:var(--danger);font-size:13px;font-weight:500;display:flex;gap:6px;align-items:center}
+  .eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:10px;border:0;background:transparent;color:var(--ink-soft);display:grid;place-items:center;cursor:pointer}
+  .eye:hover{background:var(--line)}
+  .pwmeta{display:flex;flex-direction:column;gap:7px;animation:fadein .2s ease}
+  .pwmeta[hidden]{display:none}
+  @keyframes fadein{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+  .meter{display:flex;gap:6px;margin-top:2px}
+  .meter i{flex:1;height:5px;border-radius:99px;background:var(--line);transition:background .2s}
+  .mhint{font-size:12px;color:var(--ink-soft);display:flex;justify-content:space-between}
+
+  .alert{display:flex;gap:12px;align-items:flex-start;background:#fff7f3;border:1px solid #fbd5c5;color:#9a3412;border-radius:16px;padding:14px 16px;font-size:14px;margin-bottom:16px}
+  .alert[hidden]{display:none}
+
+  .submit{width:100%;height:56px;border:0;border-radius:999px;background:var(--coral);color:#fff;font:inherit;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;box-shadow:0 10px 28px -10px rgba(255,90,54,.7);transition:transform .15s,background .15s;margin-top:8px}
+  .submit:hover{background:#e8481f;transform:translateY(-1px)}
+  .note{display:flex;gap:12px;align-items:center;margin-top:18px;padding:14px 16px;border-radius:16px;background:var(--mint);color:var(--forest-2);font-size:14px;line-height:1.5}
+  .note .ico{color:var(--forest-3)}
+  .alt{text-align:center;margin-top:22px;font-size:14px;color:var(--ink-soft)}
+  .alt a{font-weight:700;color:var(--ink);text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:2px;text-underline-offset:4px}
+
+  .demo-ctl{position:fixed;right:16px;bottom:16px;background:var(--ink);color:#fff;font:inherit;font-size:12px;padding:8px 12px;border-radius:999px;border:0;cursor:pointer;opacity:.85;z-index:9}
+
+  @media (max-width:1024px){
+    .shell{grid-template-columns:1fr}
+    .aside{position:relative;height:auto;padding:28px 24px 32px}
+    .aside > .logo{display:none}
+    .aside h2{margin-top:0;font-size:30px}
+    .tent-wrap{display:none}
+    .steps{margin-top:22px}
+    .main{order:-1;padding:20px 20px 32px}
+    .top .mlogo{display:inline-flex}
+    .formwrap{padding:24px 0 0}
+  }
+  @media (max-width:560px){
+    .grid2{grid-template-columns:1fr}
+    .group{padding:20px;border-radius:20px}
+    .steps{grid-template-columns:1fr}
+    .steps li{display:flex;gap:12px;align-items:center}
+    .steps .n{margin:0}
+    .top .hide-sm{display:none}
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-qr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3M21 14v.01M14 21h7v-4"/></symbol>
+  <symbol id="i-store" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+</svg>
+
+<div class="shell">
+  <!-- Panel thương hiệu -->
+  <aside class="aside">
+    <a href="#" class="logo"><i><svg class="ico"><use href="#i-qr"/></svg></i><span>Quét<em>Là</em>Order</span></a>
+    <h2>Mở quán online,<br/><span>dán QR là bán.</span></h2>
+    <p class="sub">Tạo tài khoản chủ quán, thêm menu và in mã QR cho từng bàn. Khách quét là gọi món — không cần cài app.</p>
+
+    <div class="tent-wrap" aria-hidden="true">
+      <div class="tent">
+        <div class="badge b1"><span class="bi" style="background:var(--coral-soft);color:var(--coral)"><svg class="ico"><use href="#i-bell"/></svg></span><div><b>Đơn mới · Bàn 1</b>Trà sữa x2</div></div>
+        <div class="badge b2"><span class="bi" style="background:var(--mint);color:var(--forest-3)"><svg class="ico"><use href="#i-print"/></svg></span><div><b>Đã in bill</b>Máy in quầy</div></div>
+        <small>Quét để gọi món</small>
+        <h4 id="tentName" class="empty">Tên quán của bạn</h4>
+        <div class="qrbox"><div class="qr-grid" id="qr"></div></div>
+        <span class="table">Bàn 1</span>
+        <span class="hint">Xem trước bảng QR để bàn</span>
+      </div>
+    </div>
+
+    <ol class="steps">
+      <li class="cur"><span class="n">1</span><div><b>Đăng ký</b><span>Thông tin quán</span></div></li>
+      <li><span class="n">2</span><div><b>Chờ duyệt</b><span>Quản trị viên xác nhận</span></div></li>
+      <li><span class="n">3</span><div><b>Bán hàng</b><span>Thêm menu, in QR</span></div></li>
+    </ol>
+  </aside>
+
+  <!-- Form -->
+  <main class="main">
+    <div class="top">
+      <a href="#" class="logo mlogo"><i><svg class="ico"><use href="#i-qr"/></svg></i><span>Quét<em>Là</em>Order</span></a>
+      <span class="hide-sm">Đã có tài khoản?</span>
+      <a href="#" class="login">Đăng nhập</a>
+    </div>
+
+    <div class="formwrap">
+      <span class="eyebrow">Mở quán miễn phí</span>
+      <h1>Mở quán trên QuétLàOrder</h1>
+      <p class="lead">Có menu online và mã QR cho từng bàn chỉ trong vài phút.</p>
+
+      <div class="alert" id="formErr" role="alert" hidden><svg class="ico"><use href="#i-alert"/></svg><span>Email này đã được dùng. Hãy đăng nhập hoặc dùng email khác.</span></div>
+
+      <form id="f" novalidate onsubmit="event.preventDefault();toggleErr(true)">
+        <section class="group">
+          <div class="gh">
+            <span class="gi" style="background:var(--coral-soft);color:var(--coral)"><svg class="ico"><use href="#i-store"/></svg></span>
+            <div><h3>Thông tin quán</h3><span>Hiện trên menu và hóa đơn của khách</span></div>
+          </div>
+          <div class="f">
+            <label for="restaurantName">Tên quán</label>
+            <div class="inp"><svg class="ico"><use href="#i-store"/></svg><input id="restaurantName" placeholder="VD: Chill Corner" required /></div>
+          </div>
+          <div class="f">
+            <label for="address">Địa chỉ quán <span class="opt">Không bắt buộc</span></label>
+            <div class="inp"><svg class="ico"><use href="#i-pin"/></svg><input id="address" placeholder="Số nhà, đường, quận" autocomplete="street-address" /></div>
+          </div>
+        </section>
+
+        <section class="group">
+          <div class="gh">
+            <span class="gi" style="background:var(--mint);color:var(--forest-3)"><svg class="ico"><use href="#i-user"/></svg></span>
+            <div><h3>Tài khoản chủ quán</h3><span>Dùng để đăng nhập trang quản lý</span></div>
+          </div>
+          <div class="grid2">
+            <div class="f">
+              <label for="name">Tên chủ quán</label>
+              <div class="inp"><svg class="ico"><use href="#i-user"/></svg><input id="name" placeholder="Nguyễn Văn A" autocomplete="name" required /></div>
+            </div>
+            <div class="f">
+              <label for="phone">Số điện thoại <span class="opt">Không bắt buộc</span></label>
+              <div class="inp"><svg class="ico"><use href="#i-phone"/></svg><input id="phone" type="tel" placeholder="09xx xxx xxx" autocomplete="tel" /></div>
+            </div>
+          </div>
+          <div class="f" id="emailF">
+            <label for="email">Email đăng nhập</label>
+            <div class="inp"><svg class="ico"><use href="#i-mail"/></svg><input id="email" type="email" placeholder="ban@quancuaban.vn" autocomplete="email" required /></div>
+          </div>
+          <div class="f">
+            <label for="password">Mật khẩu</label>
+            <div class="inp">
+              <svg class="ico"><use href="#i-lock"/></svg>
+              <input id="password" type="password" placeholder="Tối thiểu 8 ký tự" autocomplete="new-password" required />
+              <button type="button" class="eye" aria-label="Hiện mật khẩu" onclick="const p=document.getElementById('password');p.type=p.type==='password'?'text':'password'"><svg class="ico"><use href="#i-eye"/></svg></button>
+            </div>
+            <div class="pwmeta" id="pwMeta" hidden>
+              <div class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+              <div class="mhint"><span>Tối thiểu 8 ký tự</span><span id="pwLvl"></span></div>
+            </div>
+          </div>
+        </section>
+
+        <button type="submit" class="submit">Đăng ký mở quán <svg class="ico"><use href="#i-arrow"/></svg></button>
+        <div class="note"><svg class="ico"><use href="#i-shield"/></svg><span>Quán sẽ hoạt động sau khi quản trị viên duyệt.</span></div>
+        <p class="alt">Bạn là khách muốn gọi món? Chỉ cần <a href="#">quét QR trên bàn</a>.</p>
+      </form>
+    </div>
+  </main>
+</div>
+
+<button class="demo-ctl" onclick="toggleErr()">Mockup: bật/tắt trạng thái lỗi</button>
+
+<script>
+  // QR trang trí
+  const P=["111010111","101001101","111010111","000110010","101011101","010100110","111001011","101110100","111010011"].join("");
+  const g=document.getElementById('qr');
+  for(const v of P){const i=document.createElement('i');if(v==='1')i.className='on';g.appendChild(i)}
+
+  // Tên quán cập nhật vào bảng QR
+  const rn=document.getElementById('restaurantName'), tn=document.getElementById('tentName');
+  rn.addEventListener('input',()=>{const v=rn.value.trim();tn.textContent=v||'Tên quán của bạn';tn.classList.toggle('empty',!v)});
+
+  // Thanh độ mạnh mật khẩu
+  const pw=document.getElementById('password'), bars=[...document.querySelectorAll('.meter i')];
+  const lv=[["",""],["Yếu","#e5484d"],["Tạm được","#f5a524"],["Tốt","#30a46c"],["Rất tốt","#0f6e56"]];
+  pw.addEventListener('input',()=>{
+    const v=pw.value;let s=0;
+    document.getElementById('pwMeta').hidden=!v;
+    if(v.length>=8)s++; if(v.length>=12)s++; if(/[A-Z]/.test(v)&&/[a-z]/.test(v))s++; if(/\d/.test(v)&&/[^A-Za-z0-9]/.test(v))s++;
+    if(v&&s===0)s=1;
+    bars.forEach((b,i)=>b.style.background=i<s?lv[s][1]:'');
+    const l=document.getElementById('pwLvl'); l.textContent=lv[s][0]; l.style.color=lv[s][1];
+  });
+
+  // Trạng thái lỗi để xem trước
+  function toggleErr(force){
+    const a=document.getElementById('formErr'), ef=document.getElementById('emailF');
+    const on=force??a.hidden;
+    a.hidden=!on; ef.classList.toggle('err',on);
+    let m=ef.querySelector('.msg');
+    if(on&&!m){m=document.createElement('span');m.className='msg';m.innerHTML='<svg class="ico" style="width:14px;height:14px"><use href="#i-alert"/></svg>Email đã được đăng ký';ef.appendChild(m)}
+    if(!on&&m)m.remove();
+  }
+</script>
+</body>
+</html>

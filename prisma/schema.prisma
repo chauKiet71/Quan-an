@@ -1,0 +1,271 @@
+generator client {
+  provider        = "prisma-client"
+  output          = "../src/generated/prisma"
+  // Nạp quan hệ lồng nhau (include) bằng JOIN trong 1 câu SQL thay vì nhiều truy vấn nối tiếp
+  // → quan trọng khi DB ở xa (Neon), mỗi round trip ~250ms.
+  previewFeatures = ["relationJoins"]
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  ADMIN
+  OWNER
+  CUSTOMER
+}
+
+enum UserStatus {
+  ACTIVE
+  LOCKED
+}
+
+enum RestaurantStatus {
+  PENDING
+  ACTIVE
+  SUSPENDED
+}
+
+enum BillStatus {
+  OPEN
+  CHECKOUT_REQUESTED
+  PAID
+  CANCELLED
+}
+
+enum PaymentMethod {
+  CASH
+  VIETQR
+}
+
+enum ItemStatus {
+  PENDING
+  PREPARING
+  DONE
+  CANCELLED
+}
+
+enum CancelledBy {
+  CUSTOMER
+  OWNER
+}
+
+model User {
+  id           String     @id @default(cuid())
+  name         String
+  email        String     @unique
+  phone        String?
+  passwordHash String
+  role         Role       @default(CUSTOMER)
+  status       UserStatus @default(ACTIVE)
+  createdAt    DateTime   @default(now())
+
+  restaurants Restaurant[]
+  rounds      OrderRound[]
+  pushSubs    PushSubscription[]
+}
+
+model Restaurant {
+  id              String           @id @default(cuid())
+  ownerId         String
+  owner           User             @relation(fields: [ownerId], references: [id])
+  name            String
+  slug            String           @unique
+  address         String?
+  phone           String?
+  logoUrl         String?
+  status          RestaurantStatus @default(PENDING)
+  isOpen          Boolean          @default(true)
+  bankBin         String?
+  bankAccountNo   String?
+  bankAccountName String?
+  createdAt       DateTime         @default(now())
+
+  tables     Table[]
+  categories Category[]
+  menuItems  MenuItem[]
+  bills      Bill[]
+  closings   CashClosing[]
+  pushSubs   PushSubscription[]
+
+  @@index([ownerId])
+}
+
+/// Chốt đối soát doanh thu một ngày (giờ Việt Nam). Số "dự kiến" là ảnh chụp từ hóa đơn lúc chốt;
+/// có hóa đơn thanh toán sau đó thì màn hình báo lệch để chốt lại.
+model CashClosing {
+  id            String     @id @default(cuid())
+  restaurantId  String
+  restaurant    Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  /// "YYYY-MM-DD" theo giờ Việt Nam
+  day           String
+  /// Tiền thối có sẵn trong két đầu ngày
+  openingFloat  Int
+  /// Tiền mặt lấy từ két chi trong ngày (mua đá, rau...)
+  cashExpenses  Int        @default(0)
+  /// Tiền mặt đếm thực tế trong két lúc chốt
+  countedCash   Int
+  /// Tổng tiền app ngân hàng báo nhận trong ngày
+  bankReceived  Int
+  /// Tiền thối để lại trong két cho ngày mai
+  nextFloat     Int
+  cashSales     Int
+  transferSales Int
+  billCount     Int
+  note          String?
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  @@unique([restaurantId, day])
+}
+
+model Table {
+  id           String     @id @default(cuid())
+  restaurantId String
+  restaurant   Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  name         String
+  qrToken      String     @unique
+  active       Boolean    @default(true)
+  sortOrder    Int        @default(0)
+  createdAt    DateTime   @default(now())
+
+  bills Bill[]
+
+  @@index([restaurantId])
+}
+
+model Category {
+  id           String     @id @default(cuid())
+  restaurantId String
+  restaurant   Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  name         String
+  sortOrder    Int        @default(0)
+
+  items MenuItem[]
+
+  @@index([restaurantId])
+}
+
+model MenuItem {
+  id           String     @id @default(cuid())
+  restaurantId String
+  restaurant   Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  categoryId   String?
+  category     Category?  @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  name         String
+  description  String?
+  price        Int
+  imageUrl     String?
+  available    Boolean    @default(true)
+  sortOrder    Int        @default(0)
+  createdAt    DateTime   @default(now())
+
+  optionGroups OptionGroup[]
+  orderItems   OrderItem[]
+
+  @@index([restaurantId])
+}
+
+model OptionGroup {
+  id         String   @id @default(cuid())
+  menuItemId String
+  menuItem   MenuItem @relation(fields: [menuItemId], references: [id], onDelete: Cascade)
+  name       String
+  minSelect  Int      @default(0)
+  maxSelect  Int      @default(1)
+  sortOrder  Int      @default(0)
+
+  options Option[]
+}
+
+model Option {
+  id         String      @id @default(cuid())
+  groupId    String
+  group      OptionGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  name       String
+  priceDelta Int         @default(0)
+  sortOrder  Int         @default(0)
+}
+
+/// Hóa đơn của một lượt ngồi tại bàn. Mỗi bàn tối đa 1 bill OPEN/CHECKOUT_REQUESTED
+/// (partial unique index trong migration).
+model Bill {
+  id            String         @id @default(cuid())
+  code          String         @unique
+  restaurantId  String
+  restaurant    Restaurant     @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  tableId       String
+  table         Table          @relation(fields: [tableId], references: [id], onDelete: Cascade)
+  status        BillStatus     @default(OPEN)
+  paymentMethod PaymentMethod?
+  /// Tiền mặt khách đưa (VND) — tiền thối = cashTendered - total, tính lúc hiển thị.
+  cashTendered  Int?
+  total         Int            @default(0)
+  openedAt      DateTime       @default(now())
+  checkoutAt    DateTime?
+  paidAt        DateTime?
+
+  rounds OrderRound[]
+  items  OrderItem[]
+
+  @@index([restaurantId, status])
+  @@index([tableId])
+}
+
+/// Một lần khách bấm "Thêm món".
+model OrderRound {
+  id         String   @id @default(cuid())
+  billId     String
+  bill       Bill     @relation(fields: [billId], references: [id], onDelete: Cascade)
+  seq        Int
+  note       String?
+  customerId String?
+  customer   User?    @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  guestToken String?
+  createdAt  DateTime @default(now())
+
+  items OrderItem[]
+
+  @@unique([billId, seq])
+}
+
+model OrderItem {
+  id              String       @id @default(cuid())
+  roundId         String
+  round           OrderRound   @relation(fields: [roundId], references: [id], onDelete: Cascade)
+  billId          String
+  bill            Bill         @relation(fields: [billId], references: [id], onDelete: Cascade)
+  menuItemId      String?
+  menuItem        MenuItem?    @relation(fields: [menuItemId], references: [id], onDelete: SetNull)
+  nameSnapshot    String
+  unitPrice       Int
+  quantity        Int
+  note            String?
+  /// [{ group: string, option: string, priceDelta: number }]
+  selectedOptions Json         @default("[]")
+  status          ItemStatus   @default(PENDING)
+  cancelledBy     CancelledBy?
+  statusChangedAt DateTime     @default(now())
+  createdAt       DateTime     @default(now())
+
+  @@index([billId])
+  @@index([status])
+}
+
+/// Thiết bị của chủ quán đã bật Web Push — nhận thông báo đơn mới kể cả khi tắt màn hình.
+/// Mỗi trình duyệt/thiết bị có 1 endpoint riêng; endpoint hết hạn (404/410) thì xóa.
+model PushSubscription {
+  id           String     @id @default(cuid())
+  restaurantId String
+  restaurant   Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  userId       String
+  user         User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  endpoint     String     @unique
+  p256dh       String
+  auth         String
+  userAgent    String?
+  createdAt    DateTime   @default(now())
+
+  @@index([restaurantId])
+}

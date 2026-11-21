@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>QuétLàOrder — Mockup trang chủ hiện đại</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --forest:#04342c; --forest-2:#085041; --forest-3:#0f6e56; --mint:#e1f5ee;
+    --coral:#ff6a3d; --coral-soft:#ffece4; --ink:#14181a; --ink-soft:#5b6461;
+    --line:#e7e9e5; --canvas:#f6f6f2; --paper:#fff; --lime:#d4f36b;
+    --r-xl:28px; --r-lg:20px; --r-md:14px;
+    --shadow:0 1px 2px rgba(16,24,20,.04),0 12px 32px -12px rgba(16,24,20,.14);
+    --shadow-lg:0 30px 80px -24px rgba(4,52,44,.35);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Be Vietnam Pro",system-ui,sans-serif;color:var(--ink);background:var(--canvas);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3,.display{font-family:"Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.025em}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  .btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .15s,box-shadow .15s,background .15s;cursor:pointer;border:0;white-space:nowrap}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-primary{background:var(--coral);color:#fff;box-shadow:0 8px 24px -8px rgba(255,106,61,.6)}
+  .btn-dark{background:var(--forest);color:#fff}
+  .btn-ghost{background:var(--paper);border:1px solid var(--line)}
+  .btn-lg{height:54px;padding:0 26px;font-size:16px}
+  .ico{width:18px;height:18px;flex:none}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--ink-soft)}
+  .eyebrow b{background:var(--mint);color:var(--forest-3);padding:3px 8px;border-radius:999px;font-size:12px}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;backdrop-filter:saturate(1.6) blur(14px);background:rgba(246,246,242,.75);border-bottom:1px solid transparent}
+  nav .wrap{display:flex;align-items:center;height:72px;gap:32px}
+  .logo{display:flex;align-items:center;gap:10px;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;font-size:20px}
+  .logo i{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--coral),#ff9a5c);color:#fff}
+  .logo span em{font-style:normal;color:var(--coral)}
+  .links{display:flex;gap:28px;font-size:14px;font-weight:500;color:var(--ink-soft)}
+  .links a:hover{color:var(--ink)}
+  .nav-cta{margin-left:auto;display:flex;gap:10px;align-items:center}
+  .nav-cta .login{font-size:14px;font-weight:600;padding:0 12px}
+
+  /* HERO */
+  .hero{position:relative;padding:72px 0 96px}
+  .hero::before{content:"";position:absolute;inset:-200px -10% auto auto;width:720px;height:720px;background:radial-gradient(closest-side,rgba(212,243,107,.55),transparent 70%);z-index:-1}
+  .hero::after{content:"";position:absolute;left:-200px;top:200px;width:600px;height:600px;background:radial-gradient(closest-side,rgba(255,106,61,.16),transparent 70%);z-index:-1}
+  .hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+  .hero h1{font-size:clamp(44px,6.4vw,80px);line-height:.98;font-weight:800;margin:22px 0 22px}
+  .hero h1 .hl{background:linear-gradient(90deg,var(--forest-3),var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lead{font-size:18px;line-height:1.65;color:var(--ink-soft);max-width:520px}
+  .hero .ctas{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+  .trust{display:flex;align-items:center;gap:14px;margin-top:36px;font-size:14px;color:var(--ink-soft)}
+  .avatars{display:flex}
+  .avatars span{width:34px;height:34px;border-radius:50%;border:2px solid var(--canvas);margin-left:-10px;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff}
+  .avatars span:first-child{margin-left:0}
+  .stars{color:#f5a524;letter-spacing:1px}
+
+  /* Phone */
+  .stage{position:relative;height:600px}
+  .phone{position:absolute;left:50%;top:0;transform:translateX(-50%);width:300px;height:600px;border-radius:46px;background:#0c0f0e;padding:10px;box-shadow:var(--shadow-lg)}
+  .screen{height:100%;border-radius:37px;background:var(--canvas);overflow:hidden;display:flex;flex-direction:column}
+  .notch{width:96px;height:26px;border-radius:999px;background:#0c0f0e;margin:10px auto 6px}
+  .s-head{padding:8px 18px 14px}
+  .s-head small{font-size:11px;color:var(--ink-soft);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+  .s-head h4{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:22px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
+  .live{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:11px;font-weight:700;color:var(--forest-3);background:var(--mint);padding:3px 8px;border-radius:999px;display:inline-flex;align-items:center;gap:5px}
+  .live::before{content:"";width:6px;height:6px;border-radius:50%;background:#1aa37a;animation:pulse 1.6s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+  .chips{display:flex;gap:6px;padding:0 18px 12px;overflow:hidden}
+  .chip{font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--paper);border:1px solid var(--line);white-space:nowrap}
+  .chip.on{background:var(--forest);color:#fff;border-color:var(--forest)}
+  .items{padding:0 14px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .item{display:flex;gap:10px;align-items:center;background:var(--paper);padding:8px;border-radius:18px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+  .thumb{width:52px;height:52px;border-radius:13px;flex:none}
+  .item .meta{flex:1;min-width:0}
+  .item .meta b{font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .item .meta span{font-size:12px;color:var(--ink-soft)}
+  .st{font-size:10px;font-weight:700;padding:4px 8px;border-radius:999px;white-space:nowrap}
+  .st.done{background:var(--mint);color:var(--forest-3)}
+  .st.cook{background:#fff4d6;color:#a06a00}
+  .st.wait{background:#eef0ee;color:var(--ink-soft)}
+  .s-foot{margin:12px;padding:14px;border-radius:22px;background:var(--forest);color:#fff;display:flex;align-items:center;justify-content:space-between}
+  .s-foot small{opacity:.7;font-size:11px;display:block}
+  .s-foot b{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:20px}
+  .s-foot .pay{background:var(--lime);color:var(--forest);font-weight:700;font-size:13px;padding:10px 14px;border-radius:999px}
+
+  .float{position:absolute;z-index:2;background:var(--paper);border-radius:18px;padding:12px 14px;box-shadow:var(--shadow);display:flex;gap:10px;align-items:center;font-size:13px;animation:bob 5s ease-in-out infinite}
+  .float .fi{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;flex:none}
+  .float b{display:block;font-size:13px}
+  .float span{color:var(--ink-soft);font-size:12px}
+  .f1{left:-10px;top:8px}
+  .f2{right:-14px;top:300px;animation-delay:-2s}
+  .f3{left:20px;bottom:60px;animation-delay:-3.5s}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+  /* STATS */
+  .stats{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-xl);display:grid;grid-template-columns:repeat(4,1fr);margin-top:-24px}
+  .stat{padding:28px 30px;border-left:1px solid var(--line)}
+  .stat:first-child{border-left:0}
+  .stat b{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:40px;font-weight:800;display:block;letter-spacing:-.03em}
+  .stat span{font-size:14px;color:var(--ink-soft)}
+
+  /* SECTIONS */
+  section.block{padding:120px 0 0}
+  .sec-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:48px}
+  .sec-head h2{font-size:clamp(34px,4vw,52px);font-weight:800;line-height:1.04;max-width:640px}
+  .sec-head p{color:var(--ink-soft);max-width:380px;line-height:1.6}
+  .kicker{font-size:13px;font-weight:700;color:var(--coral);text-transform:uppercase;letter-spacing:.12em;margin-bottom:14px;display:block}
+
+  /* Steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .step{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-xl);padding:28px;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
+  .step:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .step .n{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:96px;font-weight:800;position:absolute;right:18px;top:-14px;color:var(--canvas)}
+  .step .si{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;position:relative}
+  .step h3{font-size:24px;margin:22px 0 8px;position:relative}
+  .step p{color:var(--ink-soft);line-height:1.6;position:relative}
+
+  /* Bento */
+  .bento{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(200px,auto);gap:20px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-xl);padding:28px;overflow:hidden;position:relative}
+  .card h3{font-size:22px;margin-bottom:8px}
+  .card p{color:var(--ink-soft);line-height:1.6;font-size:15px}
+  .c-kitchen{grid-column:span 4;grid-row:span 2;background:var(--forest);color:#fff;border:0}
+  .c-kitchen p{color:rgba(255,255,255,.7)}
+  .c-pay{grid-column:span 2;grid-row:span 2;background:var(--coral-soft);border:0}
+  .c-rep{grid-column:span 3}
+  .c-print{grid-column:span 3}
+  .tag{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.12);margin-bottom:16px}
+  .kboard{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+  .kcol{background:rgba(255,255,255,.06);border-radius:18px;padding:12px}
+  .kcol h5{font-size:12px;font-weight:600;opacity:.7;margin-bottom:10px;display:flex;justify-content:space-between}
+  .kt{background:rgba(255,255,255,.1);border-radius:12px;padding:10px;margin-bottom:8px;font-size:13px}
+  .kt b{display:block;font-size:12px;opacity:.65;font-weight:600;margin-bottom:2px}
+  .kt.new{background:var(--lime);color:var(--forest)}
+  .kt.new b{opacity:.75}
+  .qr{width:150px;height:150px;margin:28px auto 18px;background:#fff;border-radius:20px;padding:14px;box-shadow:var(--shadow)}
+  .qr-grid{display:grid;grid-template-columns:repeat(9,1fr);gap:2px;height:100%}
+  .qr-grid i{background:var(--ink);border-radius:2px}
+  .qr-grid i.o{background:transparent}
+  .amt{text-align:center;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:30px;font-weight:800}
+  .amt small{display:block;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;font-weight:500;color:var(--ink-soft)}
+  .bars{display:flex;align-items:end;gap:8px;height:110px;margin-top:22px}
+  .bars i{flex:1;border-radius:8px 8px 4px 4px;background:var(--mint)}
+  .bars i.hi{background:var(--forest-3)}
+  .receipt{margin-top:20px;background:var(--canvas);border-radius:16px;padding:16px;font-family:ui-monospace,Consolas,monospace;font-size:12px;line-height:1.8;border:1px dashed #cfd3cd}
+  .receipt div{display:flex;justify-content:space-between}
+  .printers{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .printers span{font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--canvas);border:1px solid var(--line)}
+
+  /* Testimonial */
+  .quote{margin-top:120px;background:var(--paper);border:1px solid var(--line);border-radius:36px;padding:56px;display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:center}
+  .quote blockquote{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:30px;line-height:1.25;font-weight:700;letter-spacing:-.02em}
+  .who{display:flex;gap:14px;align-items:center;margin-top:28px}
+  .who i{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#ffb38a,var(--coral))}
+  .who span{display:block;font-size:14px;color:var(--ink-soft)}
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .kpi{background:var(--canvas);border-radius:20px;padding:22px}
+  .kpi b{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:34px;font-weight:800;color:var(--forest-3);display:block}
+  .kpi span{font-size:13px;color:var(--ink-soft)}
+
+  /* CTA */
+  .cta{margin:120px 0 0;border-radius:40px;background:var(--forest);color:#fff;padding:80px 56px;position:relative;overflow:hidden;text-align:center}
+  .cta::before{content:"";position:absolute;width:520px;height:520px;right:-120px;top:-200px;background:radial-gradient(closest-side,rgba(212,243,107,.35),transparent)}
+  .cta::after{content:"";position:absolute;width:520px;height:520px;left:-160px;bottom:-260px;background:radial-gradient(closest-side,rgba(255,106,61,.35),transparent)}
+  .cta h2{font-size:clamp(36px,5vw,60px);font-weight:800;line-height:1.02;position:relative}
+  .cta p{opacity:.75;margin:18px auto 34px;max-width:520px;line-height:1.6;position:relative}
+  .cta .ctas{display:flex;gap:12px;justify-content:center;position:relative;flex-wrap:wrap}
+  .btn-lime{background:var(--lime);color:var(--forest)}
+  .btn-outline{border:1px solid rgba(255,255,255,.25);color:#fff;background:transparent}
+
+  footer{padding:56px 0 40px;margin-top:80px;border-top:1px solid var(--line)}
+  footer .wrap{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:32px}
+  footer h6{font-size:13px;font-weight:700;margin-bottom:14px}
+  footer ul{list-style:none;display:flex;flex-direction:column;gap:10px;font-size:14px;color:var(--ink-soft)}
+  footer .note{font-size:14px;color:var(--ink-soft);margin-top:14px;max-width:280px;line-height:1.6}
+  .copy{max-width:1180px;margin:40px auto 0;padding:24px 24px 0;border-top:1px solid var(--line);font-size:13px;color:var(--ink-soft);display:flex;justify-content:space-between}
+
+  /* Responsive */
+  @media (max-width:960px){
+    .links{display:none}
+    .hero-grid,.quote{grid-template-columns:1fr}
+    .stage{height:560px}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .stat:nth-child(3){border-left:0}
+    .stat:nth-child(n+3){border-top:1px solid var(--line)}
+    .steps{grid-template-columns:1fr}
+    .bento{grid-template-columns:1fr}
+    .bento>*{grid-column:auto!important;grid-row:auto!important}
+    .sec-head{flex-direction:column;align-items:start}
+    footer .wrap{grid-template-columns:1fr 1fr}
+    .quote{padding:32px}
+    .cta{padding:56px 24px}
+  }
+  @media (max-width:520px){
+    .nav-cta .login{display:none}
+    .f2{right:0}
+    .kboard{grid-template-columns:1fr}
+    .hero{padding-top:40px}
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-qr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3M21 14v.01M14 21h7v-4"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5"/><path d="M17 14h.01"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></symbol>
+  <symbol id="i-chef" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 9.18 0A4 4 0 0 1 18 13.87V21H6Z"/><path d="M6 17h12"/></symbol>
+</svg>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo"><i><svg class="ico"><use href="#i-qr"/></svg></i><span>Quét<em>Là</em>Order</span></a>
+    <div class="links">
+      <a href="#how">Cách hoạt động</a>
+      <a href="#features">Tính năng</a>
+      <a href="#owners">Cho chủ quán</a>
+      <a href="#cta">Bảng giá</a>
+    </div>
+    <div class="nav-cta">
+      <a href="#" class="login">Đăng nhập</a>
+      <a href="#" class="btn btn-dark">Mở quán miễn phí</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow"><b>Mới</b> Kết nối mọi máy in hóa đơn POS</span>
+      <h1>Khách quét QR.<br/><span class="hl">Quán chạy êm.</span></h1>
+      <p class="lead">Menu điện tử, gọi món theo đợt, bếp nhận đơn realtime và thanh toán VietQR — tất cả trên điện thoại của khách. Không cần cài app.</p>
+      <div class="ctas">
+        <a href="#" class="btn btn-primary btn-lg">Mở quán miễn phí <svg class="ico"><use href="#i-arrow"/></svg></a>
+        <a href="#" class="btn btn-ghost btn-lg"><svg class="ico" style="color:var(--coral)"><use href="#i-play"/></svg> Xem demo bàn 1</a>
+      </div>
+      <div class="trust">
+        <div class="avatars">
+          <span style="background:#0f6e56">TS</span><span style="background:#ff6a3d">CF</span><span style="background:#7a5af8">BT</span><span style="background:#f5a524">PH</span>
+        </div>
+        <div><span class="stars">★★★★★</span><br/>Hơn 500 quán đang dùng mỗi ngày</div>
+      </div>
+    </div>
+
+    <div class="stage" aria-hidden="true">
+      <div class="float f1"><div class="fi" style="background:var(--coral-soft);color:var(--coral)"><svg class="ico"><use href="#i-bell"/></svg></div><div><b>Bàn 3 vừa gọi món</b><span>2 món · 89.000đ</span></div></div>
+      <div class="float f2"><div class="fi" style="background:var(--mint);color:var(--forest-3)"><svg class="ico"><use href="#i-check"/></svg></div><div><b>Đã thanh toán</b><span>VietQR · 245.000đ</span></div></div>
+      <div class="float f3"><div class="fi" style="background:#fff4d6;color:#a06a00"><svg class="ico"><use href="#i-chef"/></svg></div><div><b>Bếp đang làm</b><span>Cà phê muối</span></div></div>
+      <div class="phone">
+        <div class="screen">
+          <div class="notch"></div>
+          <div class="s-head">
+            <small>Quán Chill · Bàn 3</small>
+            <h4>Hóa đơn của bạn <span class="live">Live</span></h4>
+          </div>
+          <div class="chips"><span class="chip on">Tất cả</span><span class="chip">Trà sữa</span><span class="chip">Cà phê</span><span class="chip">Ăn vặt</span></div>
+          <div class="items">
+            <div class="item"><div class="thumb" style="background:linear-gradient(135deg,#c9a27a,#6b4226)"></div><div class="meta"><b>Trà sữa đường đen</b><span>x2 · 70.000đ</span></div><span class="st done">Đã xong</span></div>
+            <div class="item"><div class="thumb" style="background:linear-gradient(135deg,#f3e3c3,#a77b4f)"></div><div class="meta"><b>Cà phê muối</b><span>x1 · 35.000đ</span></div><span class="st cook">Đang làm</span></div>
+            <div class="item"><div class="thumb" style="background:linear-gradient(135deg,#ffcf8a,#e0602e)"></div><div class="meta"><b>Bánh tráng trộn</b><span>x1 · 25.000đ</span></div><span class="st wait">Chờ</span></div>
+            <div class="item"><div class="thumb" style="background:linear-gradient(135deg,#d4f36b,#5aa05a)"></div><div class="meta"><b>Trà chanh giã tay</b><span>x3 · 75.000đ</span></div><span class="st wait">Chờ</span></div>
+          </div>
+          <div class="s-foot"><div><small>Tổng cộng</small><b>205.000đ</b></div><span class="pay">Tính tiền</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><b>0s</b><span>chờ nhân viên order</span></div>
+    <div class="stat"><b>+18%</b><span>giá trị đơn trung bình</span></div>
+    <div class="stat"><b>&lt;1s</b><span>đơn tới bếp realtime</span></div>
+    <div class="stat"><b>100%</b><span>không cần cài app</span></div>
+  </div>
+</div>
+
+<section class="block" id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="kicker">Cho khách</span><h2>Ba chạm là xong bữa.</h2></div>
+      <p>Khách tự gọi, tự theo dõi, tự thanh toán. Nhân viên chỉ việc mang món ra.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="n">01</span><div class="si" style="background:var(--coral-soft);color:var(--coral)"><svg class="ico" style="width:24px;height:24px"><use href="#i-qr"/></svg></div><h3>Quét QR trên bàn</h3><p>Menu có ảnh hiện ngay, chọn size, mức đường, topping tùy thích.</p></div>
+      <div class="step"><span class="n">02</span><div class="si" style="background:var(--mint);color:var(--forest-3)"><svg class="ico" style="width:24px;height:24px"><use href="#i-zap"/></svg></div><h3>Gọi thêm thoải mái</h3><p>Bao nhiêu đợt cũng được — tất cả cộng dồn vào một hóa đơn của bàn.</p></div>
+      <div class="step"><span class="n">03</span><div class="si" style="background:#efeaff;color:#6a4fe0"><svg class="ico" style="width:24px;height:24px"><use href="#i-wallet"/></svg></div><h3>Bấm tính tiền</h3><p>Tiền mặt hoặc VietQR điền sẵn số tiền. Không cần đợi bill giấy.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="features">
+  <div class="wrap" id="owners">
+    <div class="sec-head">
+      <div><span class="kicker">Cho chủ quán</span><h2>Mọi thứ quán cần, trong một màn hình.</h2></div>
+      <p>Bớt chạy bàn, bớt nhầm đơn, nắm doanh thu theo từng ngày.</p>
+    </div>
+    <div class="bento">
+      <div class="card c-kitchen">
+        <span class="tag">Màn hình bếp</span>
+        <h3>Đơn mới hiện lên tức thì, có chuông báo</h3>
+        <p>Chuyển trạng thái từng món — khách thấy cập nhật ngay trên điện thoại.</p>
+        <div class="kboard">
+          <div class="kcol"><h5>Chờ xác nhận <span>3</span></h5><div class="kt new"><b>Bàn 3 · vừa xong</b>Bánh tráng trộn</div><div class="kt"><b>Bàn 7</b>Trà chanh x3</div></div>
+          <div class="kcol"><h5>Đang làm <span>2</span></h5><div class="kt"><b>Bàn 3</b>Cà phê muối</div><div class="kt"><b>Bàn 5</b>Mì cay cấp 2</div></div>
+          <div class="kcol"><h5>Đã xong <span>5</span></h5><div class="kt"><b>Bàn 3</b>Trà sữa x2</div><div class="kt"><b>Bàn 1</b>Bạc xỉu</div></div>
+        </div>
+      </div>
+      <div class="card c-pay">
+        <h3>VietQR điền sẵn số tiền</h3>
+        <p>Đối soát chuyển khoản tự động, không lo nhầm.</p>
+        <div class="qr"><div class="qr-grid" id="qr"></div></div>
+        <div class="amt">205.000đ<small>Bàn 3 · Quán Chill</small></div>
+      </div>
+      <div class="card c-rep">
+        <h3>Báo cáo doanh thu 14 ngày</h3>
+        <p>Món bán chạy, tiền mặt vs chuyển khoản, giờ cao điểm.</p>
+        <div class="bars">
+          <i style="height:40%"></i><i style="height:55%"></i><i style="height:48%"></i><i style="height:70%"></i><i style="height:62%"></i><i style="height:85%" class="hi"></i><i style="height:92%" class="hi"></i><i style="height:58%"></i><i style="height:66%"></i><i style="height:74%"></i><i style="height:60%"></i><i style="height:80%"></i><i style="height:96%" class="hi"></i><i style="height:88%" class="hi"></i>
+        </div>
+      </div>
+      <div class="card c-print">
+        <h3>In bill trên mọi máy POS</h3>
+        <p>Máy in nhiệt 58/80mm qua LAN, USB hay Bluetooth — cắm là in.</p>
+        <div class="receipt">
+          <div><span>Trà sữa đường đen x2</span><span>70.000</span></div>
+          <div><span>Cà phê muối x1</span><span>35.000</span></div>
+          <div style="border-top:1px dashed #cfd3cd;margin-top:6px;padding-top:6px;font-weight:700"><span>TỔNG</span><span>205.000</span></div>
+        </div>
+        <div class="printers"><span>Xprinter</span><span>Epson TM</span><span>Sunmi</span><span>ESC/POS</span></div>
+      </div>
+    </div>
+
+    <div class="quote">
+      <div>
+        <blockquote>“Từ ngày dùng QuétLàOrder, giờ cao điểm quán chỉ cần 2 người thay vì 4. Khách gọi thêm món nhiều hơn hẳn.”</blockquote>
+        <div class="who"><i></i><div><b>Chị Hạnh</b><span>Chủ quán trà sữa, Q. Bình Thạnh</span></div></div>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><b>-50%</b><span>nhân sự giờ cao điểm</span></div>
+        <div class="kpi"><b>+24%</b><span>món gọi thêm</span></div>
+        <div class="kpi"><b>0</b><span>đơn bị nhầm bàn</span></div>
+        <div class="kpi"><b>5 phút</b><span>để setup quán</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="cta" id="cta">
+    <h2>Mở quán của bạn<br/>trong 5 phút.</h2>
+    <p>Tạo menu, in mã QR dán lên bàn, và bắt đầu nhận đơn. Miễn phí để bắt đầu, không cần thẻ.</p>
+    <div class="ctas">
+      <a href="#" class="btn btn-lime btn-lg">Đăng ký mở quán <svg class="ico"><use href="#i-arrow"/></svg></a>
+      <a href="#" class="btn btn-outline btn-lg">Xem demo</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div><a href="#" class="logo"><i><svg class="ico"><use href="#i-qr"/></svg></i><span>Quét<em>Là</em>Order</span></a><p class="note">Gọi món bằng QR cho quán cà phê, trà sữa và quán ăn Việt.</p></div>
+    <div><h6>Sản phẩm</h6><ul><li>Menu QR</li><li>Màn hình bếp</li><li>In hóa đơn</li><li>Báo cáo</li></ul></div>
+    <div><h6>Hỗ trợ</h6><ul><li>Hướng dẫn</li><li>Câu hỏi thường gặp</li><li>Liên hệ</li></ul></div>
+    <div><h6>Tài khoản</h6><ul><li>Đăng nhập</li><li>Mở quán</li></ul></div>
+  </div>
+  <div class="copy"><span>© 2026 QuétLàOrder</span><span>Made with trà sữa</span></div>
+</footer>
+
+<script>
+  // QR giả để trang trí: 3 ô định vị ở góc + điểm ngẫu nhiên
+  const g = document.getElementById('qr');
+  for (let i = 0; i < 81; i++) {
+    const el = document.createElement('i');
+    const r = Math.floor(i / 9), c = i % 9;
+    const inFinder = (r < 3 && c < 3) || (r < 3 && c > 5) || (r > 5 && c < 3);
+    const onRing = inFinder && !((r % 6 === 1) && (c % 6 === 1)) ? true : false;
+    if (inFinder) { if (!onRing) el.className = 'o'; }
+    else if (Math.random() < .5) el.className = 'o';
+    g.appendChild(el);
+  }
+</script>
+</body>
+</html>
