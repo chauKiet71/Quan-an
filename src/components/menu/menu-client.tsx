@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion } from "motion/react";
 import { Lock, Moon, Plus, ReceiptText, Search, X } from "lucide-react";
-import { FoodKindIcon, FoodThumb } from "@/components/food-thumb";
+import { FoodThumb } from "@/components/food-thumb";
 import { useToast } from "@/components/ui/toast";
 import { useLive } from "@/components/live/live-refresh";
 import { cn, formatVND, stripDiacritics } from "@/lib/utils";
@@ -24,15 +24,6 @@ type Props = {
 
 const norm = (s: string) => stripDiacritics(s).toLowerCase();
 
-/** Màu pastel cho ô icon danh mục (nền + chữ), xoay vòng theo thứ tự. */
-const CAT_COLORS = [
-  "bg-sun/35 text-[#8a6500]",
-  "bg-lime/45 text-[#3b6d11]",
-  "bg-sky/35 text-[#185fa5]",
-  "bg-bubble/35 text-[#993556]",
-  "bg-grape/30 text-[#534ab7]",
-  "bg-mint/35 text-[#0f6e56]",
-];
 
 export function MenuClient({ qrToken, restaurantName, tableName, isOpen, categories, bill }: Props) {
   const toast = useToast();
@@ -132,30 +123,25 @@ export function MenuClient({ qrToken, restaurantName, tableName, isOpen, categor
         </div>
       </header>
 
-      {/* Danh mục: ô icon màu */}
+      {/* Danh mục: thanh chữ đơn giản, cuộn ngang */}
       {!query && categories.length > 1 && (
         <nav
-          className="no-scrollbar sticky top-0 z-30 flex gap-2 overflow-x-auto border-b border-ink/5 bg-paper/95 px-3 pt-3 pb-2 backdrop-blur"
+          className="no-scrollbar sticky top-0 z-30 flex gap-2 overflow-x-auto border-b border-ink/5 bg-paper/95 px-3 py-2.5 backdrop-blur"
           aria-label="Danh mục"
         >
-          {categories.map((c, i) => {
+          {categories.map((c) => {
             const on = activeCat === c.id;
             return (
               <button
                 key={c.id}
                 onClick={() => scrollTo(c.id)}
                 aria-current={on || undefined}
-                className="flex w-[4.5rem] shrink-0 flex-col items-center gap-1.5"
+                className={cn(
+                  "h-9 shrink-0 rounded-full px-4 text-sm whitespace-nowrap transition-colors",
+                  on ? "bg-forest font-semibold text-white" : "bg-canvas font-medium text-ink-soft hover:text-ink",
+                )}
               >
-                <span
-                  className={cn(
-                    "grid size-12 place-items-center rounded-2xl transition-colors",
-                    on ? "bg-tomato text-white" : CAT_COLORS[i % CAT_COLORS.length],
-                  )}
-                >
-                  <FoodKindIcon text={`${c.name} ${c.items.slice(0, 3).map((it) => it.name).join(" ")}`} className="size-6" />
-                </span>
-                <span className={cn("line-clamp-1 text-xs", on ? "font-semibold text-tomato-dark" : "text-ink-soft")}>{c.name}</span>
+                {c.name}
               </button>
             );
           })}

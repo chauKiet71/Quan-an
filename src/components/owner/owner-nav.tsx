@@ -4,7 +4,19 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
-import { ChartPie, ChefHat, Ellipsis, House, LayoutGrid, LogOut, Settings, UtensilsCrossed, type LucideIcon } from "lucide-react";
+import {
+  ChartPie,
+  ChefHat,
+  Ellipsis,
+  ExternalLink,
+  Headset,
+  House,
+  LayoutGrid,
+  LogOut,
+  Settings,
+  UtensilsCrossed,
+  type LucideIcon,
+} from "lucide-react";
 import { logout } from "@/server/actions/auth";
 import { cn } from "@/lib/utils";
 
@@ -16,7 +28,12 @@ type NavItem = {
   also?: string[];
   exact?: boolean;
   badge?: "pending" | "checkout";
+  /** Liên kết ra ngoài app (mở tab mới, không bao giờ "đang ở mục này"). */
+  external?: boolean;
 };
+
+/** Liên hệ hỗ trợ qua Zalo. */
+export const SUPPORT_URL = "https://zalo.me/0327142982";
 
 export const OWNER_NAV_GROUPS: { title: string; items: NavItem[] }[] = [
   {
@@ -33,11 +50,22 @@ export const OWNER_NAV_GROUPS: { title: string; items: NavItem[] }[] = [
       { href: "/owner/menu", label: "Thực đơn", Icon: UtensilsCrossed },
       { href: "/owner/reports", label: "Sổ sách", Icon: ChartPie, also: ["/owner/reconcile"] },
       { href: "/owner/settings", label: "Cài đặt", Icon: Settings },
+      { href: SUPPORT_URL, label: "Hỗ trợ", Icon: Headset, external: true },
     ],
   },
 ];
 
+/** Mục ngoài app thì mở tab mới; mục trong app dùng Link để chuyển trang nhanh. */
+function NavLink({ item, ...props }: { item: NavItem } & Omit<React.ComponentProps<"a">, "href">) {
+  return item.external ? (
+    <a href={item.href} target="_blank" rel="noopener noreferrer" {...props} />
+  ) : (
+    <Link href={item.href} {...props} />
+  );
+}
+
 function isActive(path: string, item: NavItem) {
+  if (item.external) return false;
   if (item.exact) return path === item.href;
   return [item.href, ...(item.also ?? [])].some((p) => path === p || path.startsWith(`${p}/`));
 }
@@ -78,9 +106,9 @@ export function OwnerSideNav(counts: Counts) {
             const active = isActive(path, item);
             const b = badgeOf(item, counts);
             return (
-              <Link
+              <NavLink
                 key={item.href}
-                href={item.href}
+                item={item}
                 aria-current={active ? "page" : undefined}
                 aria-label={b.n > 0 ? `${item.label} — ${b.text}` : undefined}
                 className={cn(
@@ -90,8 +118,9 @@ export function OwnerSideNav(counts: Counts) {
               >
                 <item.Icon className="size-[18px]" />
                 {item.label}
+                {item.external && <ExternalLink className="ml-auto size-3.5 opacity-50" aria-hidden />}
                 <Badge n={b.n} text={b.text} className="ml-auto" />
-              </Link>
+              </NavLink>
             );
           })}
         </div>
@@ -157,10 +186,10 @@ export function OwnerBottomNav(counts: Counts) {
         {moreOpen && (
           <div role="menu" className="absolute right-0 bottom-[calc(100%+10px)] w-52 rounded-2xl bg-paper p-1.5 shadow-xl ring-1 ring-ink/5">
             {extra.map((item) => (
-              <Link
+              <NavLink
                 key={item.href}
+                item={item}
                 role="menuitem"
-                href={item.href}
                 className={cn(
                   "flex h-11 items-center gap-3 rounded-xl px-3 text-[15px] font-medium",
                   isActive(path, item) ? "bg-forest-soft text-forest-2" : "hover:bg-canvas",
@@ -168,7 +197,8 @@ export function OwnerBottomNav(counts: Counts) {
               >
                 <item.Icon className="size-[18px]" />
                 {item.label}
-              </Link>
+                {item.external && <ExternalLink className="ml-auto size-3.5 opacity-50" aria-hidden />}
+              </NavLink>
             ))}
             <form action={logout} className="mt-1 border-t border-ink/5 pt-1">
               <button role="menuitem" className="flex h-11 w-full items-center gap-3 rounded-xl px-3 text-[15px] font-medium text-ink-soft hover:bg-canvas">
