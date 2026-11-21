@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import QRCode from "qrcode";
 import { db } from "@/lib/db";
+import { publicBaseUrl } from "@/lib/app-url";
 import { requireRolePage, getOwnerRestaurant } from "@/lib/auth";
 import { QrManager } from "@/components/owner/qr-manager";
 import { OwnerSubTabs, TABLE_TABS } from "@/components/owner/owner-nav";
@@ -9,9 +10,7 @@ import { OwnerSubTabs, TABLE_TABS } from "@/components/owner/owner-nav";
 export const metadata: Metadata = { title: "QR bàn" };
 
 async function baseUrl() {
-  if (process.env.APP_URL) return process.env.APP_URL.replace(/\/$/, "");
-  const h = await headers();
-  return `${h.get("x-forwarded-proto") ?? "http"}://${h.get("host")}`;
+  return publicBaseUrl(await headers());
 }
 
 export default async function OwnerQrPage() {
