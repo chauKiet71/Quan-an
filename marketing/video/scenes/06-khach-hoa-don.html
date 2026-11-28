@@ -1,0 +1,58 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><style>
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden}
+body{font-family:'Be Vietnam Pro',sans-serif;background:#f4f3ef;color:#1d1c1a;-webkit-font-smoothing:antialiased}
+.dark{background:radial-gradient(1200px 800px at 80% 20%,#0f6e56 0%,#085041 35%,#04342c 75%);color:#fff}
+.stage{position:absolute;inset:0;display:flex;align-items:center;padding:0 120px;gap:90px}
+.col{flex:1;min-width:0}
+.stage:has(> .phone){justify-content:center;gap:200px}
+.stage:has(> .phone) .col{flex:0 1 820px}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-weight:700;font-size:24px;letter-spacing:.08em;text-transform:uppercase;color:#0f6e56;background:#e1f5ee;padding:12px 22px;border-radius:999px}
+.dark .eyebrow{background:rgba(198,241,107,.15);color:#c6f16b}
+.num{font-weight:900;font-size:120px;line-height:1;color:#ff5a36;margin-top:36px}
+h1{font-weight:800;font-size:84px;line-height:1.08;letter-spacing:-.02em;margin-top:22px}
+h2{font-weight:800;font-size:72px;line-height:1.1;letter-spacing:-.02em;margin-top:22px}
+p.lead{font-size:34px;line-height:1.5;color:#6b6a64;margin-top:28px;max-width:760px}
+.dark p.lead{color:rgba(255,255,255,.78)}
+.hl{color:#ff5a36}
+.lime{color:#c6f16b}
+.phone{width:410px;height:888px;border-radius:64px;background:#111;padding:14px;box-shadow:0 50px 90px -30px rgba(4,52,44,.45),0 0 0 2px #2a2a2a inset;position:relative;flex:none}
+.phone .scr{width:100%;height:100%;border-radius:50px;overflow:hidden;background:#f4f3ef;display:flex;flex-direction:column}
+.phone .sb{flex:none;height:58px;display:flex;align-items:center;justify-content:space-between;padding:6px 34px 0;font-weight:700;font-size:19px;color:#1d1c1a}
+.phone .sb em{font-style:normal;letter-spacing:2px;font-size:15px}
+.phone img{width:100%;flex:1;min-height:0;object-fit:cover;object-position:top;display:block}
+.phone:after{content:"";position:absolute;top:26px;left:50%;transform:translateX(-50%);width:118px;height:32px;background:#111;border-radius:20px}
+.phones{display:flex;gap:44px;align-items:center;flex:none}
+.phones .phone:nth-child(2){transform:translateY(50px) rotate(3deg)}
+.phones .phone:nth-child(1){transform:rotate(-3deg)}
+.laptop{flex:none;width:1180px;border-radius:22px;background:#fff;box-shadow:0 60px 110px -40px rgba(4,52,44,.5),0 0 0 1px #e7e9e5;overflow:hidden}
+.laptop .bar{height:46px;background:#ecebe6;display:flex;align-items:center;gap:10px;padding:0 20px}
+.laptop .bar i{width:14px;height:14px;border-radius:50%;background:#ff5f57;display:block}
+.laptop .bar i:nth-child(2){background:#febc2e}.laptop .bar i:nth-child(3){background:#28c840}
+.laptop .bar span{margin-left:18px;flex:1;height:26px;border-radius:8px;background:#fff;font-size:15px;color:#8a8984;display:flex;align-items:center;padding-left:14px}
+.laptop img{width:100%;display:block}
+.brand{display:flex;align-items:center;gap:22px}
+.logo{width:110px;height:110px;border-radius:30px;background:#ff5a36;display:grid;place-items:center;box-shadow:0 20px 40px -14px rgba(255,90,54,.6)}
+.logo svg{width:64px;height:64px}
+.chips{display:flex;flex-wrap:wrap;gap:16px;margin-top:40px}
+.chip{font-size:26px;font-weight:600;padding:14px 26px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff}
+.list{margin-top:44px;display:flex;flex-direction:column;gap:24px}
+.list div{display:flex;align-items:center;gap:24px;font-size:38px;font-weight:600;background:#fff;border-radius:26px;padding:26px 34px;box-shadow:0 1px 2px rgba(16,24,20,.04),0 12px 32px -16px rgba(16,24,20,.16)}
+.list b{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:30px;background:#faece7;color:#d83a17}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:56px}
+.card{background:#fff;border-radius:30px;padding:40px 38px;box-shadow:0 1px 2px rgba(16,24,20,.04),0 12px 32px -16px rgba(16,24,20,.16)}
+.card .ic{width:70px;height:70px;border-radius:22px;display:grid;place-items:center;font-size:36px;margin-bottom:24px}
+.card h3{font-size:34px;font-weight:800;line-height:1.2}
+.card p{font-size:24px;color:#6b6a64;margin-top:10px;line-height:1.45}
+.steps{display:flex;gap:30px;margin-top:60px}
+.step{flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:30px;padding:40px}
+.step .n{width:72px;height:72px;border-radius:50%;background:#c6f16b;color:#04342c;font-weight:900;font-size:36px;display:grid;place-items:center}
+.step h3{font-size:36px;font-weight:700;margin-top:28px;line-height:1.3}
+.center{flex-direction:column;justify-content:center;text-align:center}
+</style></head><body class=""><div class="stage"><div class="col">
+    <span class="eyebrow">Dành cho khách</span>
+    <div class="num">03</div>
+    <h2>Theo dõi món,<br>gọi thêm, tính tiền</h2>
+    <p class="lead">Biết món nào đang chờ, đang làm, đã xong. Gọi thêm bao nhiêu lần cũng cộng vào <b>1 hóa đơn</b>. Trả tiền mặt hoặc <b>VietQR</b>.</p>
+  </div><div class="phone"><div class="scr"><div class="sb"><span>9:41</span><em>▮▮▮ ◔</em></div><img src="file:///D:/Code/quan-an/marketing/screenshots/khach-hang-mobile-03-hoa-don.png"></div></div></div></body></html>

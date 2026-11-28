@@ -32,8 +32,11 @@ type NavItem = {
   external?: boolean;
 };
 
-/** Liên hệ hỗ trợ qua Zalo. */
-export const SUPPORT_URL = "https://zalo.me/0327142982";
+/**
+ * Liên hệ hỗ trợ (mặc định Zalo). Đặt NEXT_PUBLIC_SUPPORT_URL trong .env để đổi;
+ * Next.js gắn giá trị vào lúc build nên đổi xong phải chạy lại dev/build.
+ */
+export const SUPPORT_URL = process.env.NEXT_PUBLIC_SUPPORT_URL || "https://zalo.me/0327142982";
 
 export const OWNER_NAV_GROUPS: { title: string; items: NavItem[] }[] = [
   {
