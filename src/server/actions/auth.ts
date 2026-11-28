@@ -2,11 +2,13 @@
 
 import bcrypt from "bcryptjs";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { z } from "zod";
 import { db } from "@/lib/db";
 import { createSession, deleteSession } from "@/lib/session";
 import { secureToken } from "@/lib/codes";
 import { slugify } from "@/lib/utils";
+import { notifyNewUser } from "@/lib/telegram";
 
 export type FormState = { error?: string; fieldErrors?: Record<string, string> } | undefined;
 
@@ -90,9 +92,50 @@ export async function registerOwner(_: FormState, formData: FormData): Promise<F
         create: { name: d.restaurantName, slug, address: d.address, phone: d.phone },
       },
     },
+    include: { restaurants: { select: { name: true, status: true }, take: 1 } },
   });
+
+  // Báo admin qua Telegram sau khi trả response (fire-and-forget): lỗi/thiếu env không ảnh hưởng đăng ký.
+  const restaurant = user.restaurants[0];
+  after(() =>
+    notifyNewUser({
+      name: user.name,
+      email: user.email,
+      role: user.role,
+      phone: user.phone,
+      restaurantName: restaurant?.name,
+      restaurantStatus: restaurant?.status,
+      createdAt: user.createdAt,
+    }),
+  );
+
   await createSession({ userId: user.id, role: user.role });
   redirect("/owner");
+}
+
+export async function registerCustomer(_: FormState, formData: FormData): Promise<FormState> {
+  const parsed = z
+    .object({ name, email, password })
+    .safeParse({
+      name: formData.get("name") ?? "",
+      email: formData.get("email") ?? "",
+      password: formData.get("password") ?? "",
+    });
+  if (!parsed.success) return { fieldErrors: fieldErrors(parsed.error) };
+  const d = parsed.data;
+  if (await db.user.findUnique({ where: { email: d.email } })) {
+    return { fieldErrors: { email: "Email này đã được đăng ký" } };
+  }
+
+  const user = await db.user.create({
+    data: { name: d.name, email: d.email, passwordHash: await bcrypt.hash(d.password, 10), role: "CUSTOMER" },
+  });
+
+  // Báo admin qua Telegram sau khi trả response (fire-and-forget): lỗi/thiếu env không ảnh hưởng đăng ký.
+  after(() => notifyNewUser({ name: user.name, email: user.email, role: user.role, createdAt: user.createdAt }));
+
+  await createSession({ userId: user.id, role: user.role });
+  redirect(safeNext(formData.get("next")) ?? "/me");
 }
 
 export async function logout() {
